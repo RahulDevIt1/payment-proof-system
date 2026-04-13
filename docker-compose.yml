@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+
+  corporate-app:
+    build: ./corporate-app
+    container_name: corporate-app
+    ports:
+      - "8080:8080"
+
+  aggregator-app:
+    build: ./aggregator-app
+    container_name: aggregator-app
+    ports:
+      - "8082:8082"
+    depends_on:
+      - corporate-app
+
+  bank-app:
+    build: ./bank-app
+    container_name: bank-app
+    ports:
+      - "8083:8083"
+    depends_on:
+      - corporate-app
